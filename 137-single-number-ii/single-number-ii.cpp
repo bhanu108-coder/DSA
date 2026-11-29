@@ -1,18 +1,21 @@
 class Solution {
 public:
     int singleNumber(vector<int>& nums) {
-        int ans=0;
-        for(int i=0;i<32;i++) 
+        int arr[32]={0};
+        for(int num : nums) 
         {
-            int c=0;
-            for(int num : nums) 
+            for(int i=0;i<32;i++) 
             {
                 if((num>>i) & 1) 
                 {
-                    c++;
+                    arr[i]++;
                 }
             }
-            if(c%3!=0) 
+        }
+        int ans=0;
+        for(int i=0;i<32;i++) 
+        {
+            if(arr[i]%3 != 0) 
             {
                 ans|=(1<<i);
             }
