@@ -1,29 +1,26 @@
 class Solution {
 public:
     string removeDuplicateLetters(string s) {
-        int c[26]={0};
-        bool visited[26]={false};
+        unordered_map<char, int> freq;
+        unordered_set<char> visited;
         for(char ch : s) 
         {
-            c[ch-'a']++;
+            freq[ch]++;
         }
-        char st[26];
-        int top=-1;
+        string ans="";
         for(char ch : s) 
         {
-            c[ch-'a']--;
-            if(visited[ch-'a'])
+            freq[ch]--;
+            if(visited.count(ch))
                 continue;
-
-            while(top >= 0 && st[top] > ch &&
-                  c[st[top] - 'a'] > 0) 
-                  {
-                visited[st[top]-'a']=false;
-                top--;
+            while(!ans.empty() && ans.back() > ch && freq[ans.back()] > 0) 
+            {
+                visited.erase(ans.back());
+                ans.pop_back();
             }
-            st[++top]=ch;
-            visited[ch-'a']=true;
+            ans.push_back(ch);
+            visited.insert(ch);
         }
-        return string(st,top+1);
+        return ans;
     }
 };
