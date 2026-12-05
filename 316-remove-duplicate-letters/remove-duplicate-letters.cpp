@@ -1,28 +1,29 @@
 class Solution {
 public:
     string removeDuplicateLetters(string s) {
-        vector<int>last(26,-1);
-        vector<bool>used(26,false);
-        for(int i=0;i<s.size();i++) 
+        int c[26]={0};
+        bool visited[26]={false};
+        for(char ch : s) 
         {
-            last[s[i]-'a']=i;
+            c[ch-'a']++;
         }
-        string ans="";
-        for(int i=0;i<s.size();i++) 
+        char st[26];
+        int top=-1;
+        for(char ch : s) 
         {
-            char ch=s[i];
-            if(used[ch-'a'])
+            c[ch-'a']--;
+            if(visited[ch-'a'])
                 continue;
 
-            while(!ans.empty() && ans.back() > ch &&
-                  last[ans.back()-'a'] > i) 
-            {
-                used[ans.back()-'a'] = false;
-                ans.pop_back();
+            while(top >= 0 && st[top] > ch &&
+                  c[st[top] - 'a'] > 0) 
+                  {
+                visited[st[top]-'a']=false;
+                top--;
             }
-            ans.push_back(ch);
-            used[ch-'a'] = true;
+            st[++top]=ch;
+            visited[ch-'a']=true;
         }
-        return ans;
+        return string(st,top+1);
     }
 };
